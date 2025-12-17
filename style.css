@@ -1,0 +1,99 @@
+:root{
+  --bg: #222;
+}
+
+body{
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: sans-serif;
+}
+
+.nav {
+  position: relative;
+  display: flex;
+  gap: 30px;
+}
+
+.nav li{
+  position: relative;
+  list-style: none;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.5s;
+}
+
+.nav li::before{
+  content: '';
+  position: absolute;
+  inset: 18px;
+  box-shadow: 0 0 0 6px var(--clr),
+  0 0 0 12px var(--clr),
+  0 0 0 14px var(--clr);
+  transition: 0.5s;
+}
+
+.nav li:hover::before{
+  inset: 10px;
+}
+
+
+.nav li::after{
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--bg);
+  transform: rotate(45deg);
+  transition: 0.5s;
+}
+
+.nav li:hover::after{
+  transform: rotate(0deg);
+}
+
+.nav li a{
+  position: relative;
+  z-index: 10;
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav li a i{
+  font-size: 18px;
+  color: var(--clr);
+  transition: 0.5s;
+}
+
+.nav li:hover a i{
+  transform: translateY(-35%);
+}
+
+.nav li a span{
+  position: absolute;
+  font-size: 10px;
+  color: var(--clr);
+  opacity: 0;
+  transform: scale(0) translateY(100%);
+  transition: 0.5s;
+}
+
+.nav li:hover a span{
+  opacity: 1;
+  transform: scale(1) translateY(110%);
+}
+
+.nav li:hover a i,
+.nav li a span{
+  filter: drop-shadow(0 0 12px var(--clr))
+  drop-shadow(0 0 24px var(--clr))
+  drop-shadow(0 0 36px var(--clr));
+}
